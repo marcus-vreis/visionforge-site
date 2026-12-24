@@ -125,13 +125,38 @@ export const copy: SiteCopy = {
     tabReleased: '{version} · {date}',
     tabEarlier: 'Versões anteriores',
     kinds: { added: 'novo', changed: 'mudou', fixed: 'corrigido' },
-    intro: 'A versão publicada é a {version}. Cada cartão diz em que versão o recurso entrou; os marcados só com a versão publicada já existiam antes da 0.22.0. A {version} traz o modo servidor, ainda experimental, e a escolha da época que avalia cada fold do K-fold. O Ultralytics volta a vir com o pacote: o pip install visionforge-studio já instala YOLO e RT-DETR.',
+    intro: 'A versão publicada é a {version}. Cada cartão diz em que versão o recurso entrou; os marcados só com a versão publicada já existiam antes da 0.22.0. A {version} leva o K-fold à detecção, amplia o que o visionforge reproduce aceita e dá ao run.json uma versão própria. No modo servidor, que segue experimental, os treinos passam a rodar em processos separados.',
     figure: 'Aba Código ao vivo depois de um treino de uma época com o dataset de exemplo: os passos do treino à esquerda e a função real de treino, lida do pacote instalado, à direita.',
     groups: [
       {
         id: 'released',
         heading: 'Versão {version}',
         items: [
+          {
+            title: 'K-fold na detecção',
+            description: 'A opção K-Fold (CV) chega ao painel de detecção e ao visionforge run, com Ultralytics ou torchvision. O relatório traz mAP50-95, mAP50, precisão e revocação por fold e a média ± desvio. Os folds saem da pasta de treino de um dataset YOLO; uma configuração que lê os splits de um data.yaml é recusada.',
+            mark: 'Novo na 0.24.0',
+          },
+          {
+            title: 'reproduce para K-fold, sweep e comparação',
+            description: 'O visionforge reproduce passa a aceitar bundles de K-fold, sweep, comparação pareada e tarefas próprias. No K-fold, ele roda todos os folds de novo e o veredito é provisório. No sweep, retreina a tentativa vencedora e relata a diferença, sem veredito.',
+            mark: 'Novo na 0.24.0',
+          },
+          {
+            title: 'Versão do run.json',
+            description: 'Todo registro novo começa com record_version, hoje 1, que só sobe com mudança incompatível do formato. Registros antigos continuam sendo lidos, e um registro mais novo que o VisionForge instalado é recusado com o pedido de atualizar. O docs/STABILITY.md do repositório diz o que é garantido e o que os testes ainda não cobrem.',
+            mark: 'Novo na 0.24.0',
+          },
+          {
+            title: 'Modo servidor: processos e envio de datasets',
+            description: 'Cada treino embutido roda num processo próprio, e um processo que morre falha só aquele job. A pessoa envia um dataset em .zip pela página, com retomada depois de uma falha. A fila alterna entre as pessoas e limita quantos treinos cada uma tem esperando ou rodando (3 por padrão). O modo segue experimental, para um grupo conhecido.',
+            mark: 'Novo na 0.24.0',
+          },
+          {
+            title: 'Pela API, ainda sem botão',
+            description: 'Predição em lote na segmentação, que grava uma máscara PNG por imagem e um CSV; teste de robustez da classificação sob cinco corrupções de imagem; e relatório de evidência de um grupo de réplicas em Markdown. A interface ainda não tem botão para os três.',
+            mark: 'Novo na 0.24.0',
+          },
           {
             title: 'Modo servidor (experimental)',
             description: 'visionforge gui --server --trusted-proxy <endereço> põe a interface atrás de um proxy que faz o login (oauth2-proxy, Authelia). A conta que o proxy informa vira o perfil da pessoa, cada pessoa tem a própria pasta de datasets e runs, e os treinos entram numa fila que roda um run por vez. É experimental e serve a um grupo que já confia entre si; não é um serviço para expor à internet.',
@@ -223,7 +248,7 @@ export const copy: SiteCopy = {
         description: 'Os relatórios são exportados automaticamente como tabelas LaTeX booktabs, com notas sobre o que cada intervalo cobre.',
       },
     ],
-    note: 'As estratégias disponíveis variam por tarefa. K-fold não está disponível para detecção de objetos e anomalias.',
+    note: 'As estratégias disponíveis variam por tarefa. K-fold não está disponível para detecção de anomalias, porque o treino só vê imagens normais.',
     figure: 'Etapa Estratégia de uma regressão com Réplicas ligado: a mesma configuração roda com 5 seeds e cada métrica sai como média ± IC 95% (t de Student). A linha "Quando usar" diz em que caso escolher a estratégia. Nenhum treino foi executado.',
     replicas: {
       seed: 'seed',
@@ -249,7 +274,7 @@ export const copy: SiteCopy = {
     steps: 'Comandos de instalação',
     gpu: 'antes de conferir e abrir, execute o comando abaixo com o driver NVIDIA instalado. Ele verifica a compatibilidade e pede confirmação antes de substituir o PyTorch. Se recomendar manter a instalação atual, responda n.',
     cpu: 'Sem placa NVIDIA, este passo é opcional e pode ser ignorado: o VisionForge treina normalmente na CPU.',
-    mac: 'No macOS, use um Mac com Apple Silicon. O treino roda na CPU; a GPU do Mac (MPS) ainda não é utilizada. Não execute doctor --fix.',
+    mac: 'No macOS, use um Mac com Apple Silicon. O uso da GPU do Mac (MPS) é experimental e nunca foi validado num Mac de verdade; para forçar a CPU, use device.kind: cpu. Não execute doctor --fix.',
     terminal: 'Mantenha o terminal aberto enquanto a interface web estiver em uso. Para encerrar o serviço, pressione Ctrl+C.',
     verified: 'Testes de fumaça de instalação automatizados (somente CPU) no Windows, Ubuntu e macOS com Python 3.12 e 3.13',
     guide: 'Guia de instalação passo a passo por sistema',

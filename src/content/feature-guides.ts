@@ -4,7 +4,7 @@ import { release } from './release';
 const docs = `${release.repository}/blob/development/docs/gui/`;
 const decisions = `${release.repository}/blob/development/docs/dev/DECISIONS.md`;
 
-/** Excerpt of TOURS in src/visionforge/core/code_tour.py at v0.23.0, checked against that file. */
+/** Excerpt of TOURS in src/visionforge/core/code_tour.py at v0.24.0, checked against that file. */
 const toursSnippet = `TOURS: dict[str, tuple[Section, ...]] = {
     "classification": CLASSIFICATION,
     "regression": REGRESSION,
@@ -12,7 +12,7 @@ const toursSnippet = `TOURS: dict[str, tuple[Section, ...]] = {
     "anomaly": ANOMALY,
     "detection": DETECTION,
 }`;
-/** Body of Trainer._build_criterion in src/visionforge/core/trainer.py at v0.23.0, checked against that file. */
+/** Body of Trainer._build_criterion in src/visionforge/core/trainer.py at v0.24.0, checked against that file. */
 const criterionSnippet = `if self._config.task == "binary":
     return nn.BCEWithLogitsLoss()
 return nn.CrossEntropyLoss()`;
@@ -101,6 +101,7 @@ export const featureGuides: Guide[] = [
       ], note: 'Zenodo, Hub, GitHub e DVC são envios explícitos, feitos pelo Histórico depois de uma prévia local. MLflow e Weights & Biases são opções do perfil, aplicadas a treinos locais de qualquer tarefa enviados depois de ativá-las. O Histórico repete uma exportação que falhou.' },
       { id: 'tokens', title: 'Tokens', paragraphs: [
         'O VisionForge guarda os tokens neste computador, em texto puro, em ~/.visionforge/ (a variável VISIONFORGE_HOME troca a pasta). Cada serviço tem uma pasta, como hub-tokens, wandb-tokens, zenodo-tokens, zenodo-sandbox-tokens e github-tokens, e o token é salvo por perfil. A interface só informa se existe um token salvo. Se a pasta de modelos do perfil mudar de caminho, o token deixa de ser encontrado e é preciso salvá-lo de novo.',
+        'Desde a 0.24.0, os tokens do Hub, W&B, Comet, Zenodo e GitHub podem ficar cifrados em disco: defina a variável VISIONFORGE_TOKEN_KEY com uma chave Fernet e instale o extra visionforge-studio[server]. Os que já estavam em texto puro são cifrados na primeira leitura. Sem a variável, nada muda.',
         'Crie sempre um token novo, dedicado ao VisionForge. O escopo mínimo que o repositório documenta:',
       ], list: [
         'Zenodo e Zenodo Sandbox: token de acesso pessoal só com deposit:write. Deixe deposit:actions de fora: sem ele o token não consegue publicar, e a publicação fica com você, no site. Os dois sites têm contas separadas e, por isso, dois tokens.',
@@ -167,6 +168,7 @@ export const featureGuides: Guide[] = [
       ] },
       { id: 'tasks', title: 'Um roteiro por tarefa', paragraphs: [
         'Classificação, regressão, segmentação, anomalia e detecção têm um roteiro cada. O mapa está em core/code_tour.py, e a lista de tarefas vem do servidor, então uma tarefa nova com roteiro aparece sem mudar a página.',
+        'Desde a 0.24.0, uma tarefa de user_tasks/ mostra o código que você escreveu: build_loaders, build_model, compute_loss, compute_metrics e, no Nível 2, o run. Cada função leva uma nota de quando o motor a chama.',
         'A detecção só tem roteiro com backend torchvision: o laço do Ultralytics é da biblioteca, e a aba explica por que não há código do VisionForge para mostrar. Uma execução que não diz o backend recebe a mesma explicação, porque Ultralytics é o padrão.',
       ], code: toursSnippet, codeLabel: `Python · core/code_tour.py, v${release.version}` },
       { id: 'classification', title: 'Classificação', paragraphs: ['Seis seções, na ordem em que aparecem na aba:'], list: [
@@ -277,6 +279,7 @@ export const featureGuides: Guide[] = [
       ], note: 'Zenodo, Hub, GitHub and DVC are explicit uploads, made from History after a local preview. MLflow and Weights & Biases are profile options, applied to local trainings of any task submitted after you turn them on. History retries an export that failed.' },
       { id: 'tokens', title: 'Tokens', paragraphs: [
         'VisionForge keeps tokens on this computer, in plain text, in ~/.visionforge/ (the VISIONFORGE_HOME variable changes the folder). Each service has a folder, such as hub-tokens, wandb-tokens, zenodo-tokens, zenodo-sandbox-tokens and github-tokens, and the token is saved per profile. The interface only says whether a token is saved. If the profile models folder changes path, the token is no longer found and must be saved again.',
+        'Since 0.24.0, the Hub, W&B, Comet, Zenodo and GitHub tokens can be encrypted on disk: set the VISIONFORGE_TOKEN_KEY variable to a Fernet key and install the visionforge-studio[server] extra. Tokens already stored in plain text are encrypted the first time they are read. Without the variable, nothing changes.',
         'Always create a new token dedicated to VisionForge. The minimum scope the repository documents:',
       ], list: [
         'Zenodo and Zenodo Sandbox: a personal access token with only deposit:write. Leave deposit:actions out: without it the token cannot publish, and publishing stays with you, on the site. The two sites have separate accounts and so two tokens.',
@@ -343,6 +346,7 @@ export const featureGuides: Guide[] = [
       ] },
       { id: 'tasks', title: 'One tour per task', paragraphs: [
         'Classification, regression, segmentation, anomaly and detection have one tour each. The map is in core/code_tour.py, and the task list comes from the server, so a new task with a tour shows up without changing the page.',
+        'Since 0.24.0, a task in user_tasks/ shows the code you wrote: build_loaders, build_model, compute_loss, compute_metrics and, at Level 2, run. Each function has a note saying when the engine calls it.',
         'Detection has a tour only with the torchvision backend: the Ultralytics loop belongs to the library, and the tab explains why there is no VisionForge code to show. A run that does not state the backend gets the same explanation, because Ultralytics is the default.',
       ], code: toursSnippet, codeLabel: `Python · core/code_tour.py, v${release.version}` },
       { id: 'classification', title: 'Classification', paragraphs: ['Six sections, in the order they appear in the tab:'], list: [

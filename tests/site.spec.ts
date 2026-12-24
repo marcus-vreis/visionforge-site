@@ -140,6 +140,12 @@ test('interface replica: tabs, steps, strategy and the Train lock behave like th
     await page.keyboard.press('ArrowRight');
     await expect(studio.getByRole('tab').nth(3)).toHaveAttribute('aria-selected', 'true');
     await expect(train).toContainText(labels.train);
+    // Detection offers K-fold since 0.24.0; anomaly detection does not.
+    for (const [tab, cards] of [[1, 1], [4, 0]] as const) {
+      await studio.getByRole('tab').nth(tab).click();
+      await studio.locator('.vf-rail button', { hasText: labels.strategy }).click();
+      await expect(studio.locator('[data-act=strategy][data-value=cv]')).toHaveCount(cards);
+    }
   }
 });
 
@@ -274,7 +280,7 @@ test('updates are tabs: the release with its date, then the earlier releases', a
     await expect(page.locator('.release-log a')).toHaveAttribute('href', release.changelog);
   }
   expect(versions.pt).toEqual(versions.en);
-  expect(versions.pt).toEqual(['0.22.3', '0.22.2', '0.22.2', '0.22.1', '0.21.0', '0.21.0', '0.20.2', '0.20.1', '0.20.0']);
+  expect(versions.pt).toEqual(['0.23.0', '0.23.0', '0.23.0', '0.22.3', '0.22.2', '0.22.2', '0.22.1', '0.21.0', '0.21.0', '0.20.2', '0.20.1', '0.20.0']);
 });
 
 test('section links stay reachable on a phone-sized viewport', async ({ page }) => {
@@ -463,14 +469,20 @@ test('landing: six workflow steps, exporters, Colab and release marks in both la
     // A card keeps the release that brought its feature; a later patch does not relabel it.
     const fresh = language === 'pt' ? 'Novo na 0.22.0' : 'New in 0.22.0';
     const patch = language === 'pt' ? 'Novo na 0.22.2' : 'New in 0.22.2';
-    const latest = language === 'pt' ? 'Novo na 0.23.0' : 'New in 0.23.0';
+    const minor = language === 'pt' ? 'Novo na 0.23.0' : 'New in 0.23.0';
+    const latest = language === 'pt' ? 'Novo na 0.24.0' : 'New in 0.24.0';
     const kept = `${language === 'pt' ? 'Versão' : 'Version'} ${release.version}`;
-    for (const mark of marks) expect([fresh, patch, latest, kept]).toContain(mark);
+    for (const mark of marks) expect([fresh, patch, minor, latest, kept]).toContain(mark);
     expect(marks.filter(mark => mark === patch)).toHaveLength(1);
-    expect(marks.filter(mark => mark === latest)).toHaveLength(2);
+    expect(marks.filter(mark => mark === minor)).toHaveLength(2);
+    expect(marks.filter(mark => mark === latest)).toHaveLength(5);
     await expect(section).toContainText('visionforge reproduce');
     await expect(section).toContainText(language === 'pt' ? 'Modo servidor (experimental)' : 'Shared server mode (experimental)');
     await expect(section).toContainText('cross_validation.select_on');
+    await expect(section).toContainText(language === 'pt' ? 'K-fold na detecção' : 'K-fold for detection');
+    await expect(section).toContainText('record_version');
+    // K-fold reached detection in 0.24.0; only anomaly detection stays without it.
+    await expect(page.locator('#research')).toContainText(language === 'pt' ? 'K-fold não está disponível para detecção de anomalias' : 'K-fold is not available for anomaly detection');
     await expect(section).not.toContainText(language === 'pt' ? 'em desenvolvimento' : 'in development');
     shape[language] = { steps: await page.locator('#workflow .step').count(), cards: await page.locator('#features .feature-card').count(), fresh: marks.filter(mark => mark === fresh).length };
     expect(shape[language].fresh).toBe(5);

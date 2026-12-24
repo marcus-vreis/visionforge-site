@@ -2,7 +2,7 @@ import type { Language } from './types';
 
 type Text = Record<Language, string>;
 
-/** One task of the simplified interface: labels, colours and defaults read from the product's frontend (development branch at 5e3bcba, 2026-11-14, released as 0.22.0). */
+/** One task of the simplified interface: labels, colours and defaults read from the product's frontend (development branch at 5e3bcba, 2026-11-14, released as 0.22.0); the K-fold card of detection comes from DetectionPanel.tsx at v0.24.0. */
 export interface StudioTask {
   id: 'classification' | 'detection' | 'regression' | 'segmentation' | 'anomaly';
   /** Chip and breadcrumb value shown by the application. */
@@ -56,7 +56,7 @@ export const studioTasks: StudioTask[] = [
     epochs: 20, learningRate: 0.001, batchSize: 32, imageSize: 224 },
   { id: 'detection', short: 'detect', accent: '#48cf8e', accentLight: 'oklch(0.42 0.13 150)',
     label: { pt: 'Detecção de Objeto', en: 'Object detection' }, description: { pt: 'Localize e classifique objetos com bounding boxes.', en: 'Locate and classify objects with bounding boxes.' },
-    strategies: ['simple', 'sweep', 'replicates', 'replicatedComparison'], model: 'yolo11n',
+    strategies: ['simple', 'cv', 'sweep', 'replicates', 'replicatedComparison'], model: 'yolo11n',
     models: ['yolo26n', 'yolo11n', 'yolo12n', 'Faster R-CNN (R50-FPN)', 'RetinaNet', 'SSD300', 'SSDLite320'],
     epochs: 100, learningRate: 0.01, batchSize: 16, imageSize: 640 },
   { id: 'regression', short: 'reg', accent: '#5b9fff', accentLight: 'oklch(0.45 0.16 240)',
