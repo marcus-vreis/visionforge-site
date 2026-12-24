@@ -125,13 +125,38 @@ export const copy: SiteCopy = {
     tabReleased: '{version} · {date}',
     tabEarlier: 'Earlier releases',
     kinds: { added: 'new', changed: 'changed', fixed: 'fixed' },
-    intro: 'The published release is {version}. Each card says which release brought the feature; the ones marked only with the published version were there before 0.22.0. {version} brings the shared server mode, still experimental, and the choice of the epoch that scores each K-fold fold. Ultralytics comes with the package again: pip install visionforge-studio already installs YOLO and RT-DETR.',
+    intro: 'The published release is {version}. Each card says which release brought the feature; the ones marked only with the published version were there before 0.22.0. {version} brings K-fold to detection, widens what visionforge reproduce accepts and gives run.json a version of its own. In the shared server mode, which is still experimental, trainings now run in separate processes.',
     figure: 'Live code tab after a one-epoch run on the sample dataset: the steps of the run on the left and the real training function, read from the installed package, on the right.',
     groups: [
       {
         id: 'released',
         heading: 'Version {version}',
         items: [
+          {
+            title: 'K-fold for detection',
+            description: 'The K-fold (CV) option reaches the detection panel and visionforge run, with Ultralytics or torchvision. The report has mAP50-95, mAP50, precision and recall per fold and the mean ± standard deviation. The folds are drawn from the training folder of a YOLO dataset; a configuration that reads its splits from a data.yaml is refused.',
+            mark: 'New in 0.24.0',
+          },
+          {
+            title: 'reproduce for K-fold, sweep and comparison',
+            description: 'visionforge reproduce now accepts bundles of K-fold, sweep, paired comparison and custom tasks. For K-fold, it runs every fold again and the verdict is provisional. For a sweep, it retrains the winning trial and reports the difference, with no verdict.',
+            mark: 'New in 0.24.0',
+          },
+          {
+            title: 'run.json version',
+            description: 'Every new record starts with record_version, now 1, which only goes up with an incompatible change of the format. Older records are still read, and a record newer than the installed VisionForge is refused with a request to upgrade. docs/STABILITY.md in the repository says what is guaranteed and what the tests do not cover yet.',
+            mark: 'New in 0.24.0',
+          },
+          {
+            title: 'Server mode: processes and dataset upload',
+            description: 'Each built-in training runs in its own process, and a process that dies fails only that job. People can send a dataset as a .zip from the page and resume it after a failure. The queue alternates between people and limits how many trainings each one has waiting or running (3 by default). The mode is still experimental, for a known group.',
+            mark: 'New in 0.24.0',
+          },
+          {
+            title: 'Through the API, no button yet',
+            description: 'Batch prediction for segmentation, which writes one PNG mask per image and a CSV; a robustness test for classification under five image corruptions; and an evidence report of a replicate group in Markdown. The interface has no button for the three yet.',
+            mark: 'New in 0.24.0',
+          },
           {
             title: 'Shared server mode (experimental)',
             description: 'visionforge gui --server --trusted-proxy <address> puts the interface behind a proxy that does the login (oauth2-proxy, Authelia). The account the proxy reports becomes the person\'s profile, each person has their own datasets and runs folder, and trainings join a queue that runs one run at a time. It is experimental and meant for a group that already trusts each other; it is not a service to expose to the internet.',
@@ -223,7 +248,7 @@ export const copy: SiteCopy = {
         description: 'Reports are exported automatically as booktabs LaTeX tables, with notes on what each interval covers.',
       },
     ],
-    note: 'Available strategies vary by task. K-fold is not available for object detection or anomaly detection.',
+    note: 'Available strategies vary by task. K-fold is not available for anomaly detection, because training only sees normal images.',
     figure: 'Strategy step of a regression run with Replicates on: the same configuration runs with 5 seeds and each metric is reported as mean ± 95% CI (Student t). The "When to use" line says when to pick the strategy. No training was run.',
     replicas: {
       seed: 'seed',
@@ -249,7 +274,7 @@ export const copy: SiteCopy = {
     steps: 'Installation commands',
     gpu: 'before verifying and launching, run the command below with your NVIDIA driver installed. It checks compatibility and asks before replacing PyTorch. If it recommends keeping the current installation, answer n.',
     cpu: 'Without an NVIDIA GPU, this step is optional and can be skipped: VisionForge runs directly on the CPU.',
-    mac: 'On macOS, use an Apple Silicon Mac. Training uses the CPU; the Mac GPU (MPS) is not yet used. Do not run doctor --fix.',
+    mac: 'On macOS, use an Apple Silicon Mac. Using the Mac GPU (MPS) is experimental and has never been validated on a real Mac; to force the CPU, use device.kind: cpu. Do not run doctor --fix.',
     terminal: 'Keep the terminal window open while using the web interface. To stop the server, press Ctrl+C.',
     verified: 'Automated installation smoke tests (CPU only) on Windows, Ubuntu, and macOS with Python 3.12 and 3.13',
     guide: 'Step-by-step installation guide per system',
