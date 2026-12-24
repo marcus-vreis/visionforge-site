@@ -1,8 +1,8 @@
 /** Release information verified against the git tag, the GitHub Release, PyPI and Zenodo on 2026-12-24 (0.24.0). */
 export const release = {
   version: '0.24.0',
-  /** Date of the version heading in the product's CHANGELOG.md. */
-  releasedOn: '2026-12-22',
+  /** Publication date: the tag, PyPI, the GitHub Release and Zenodo agree on it. */
+  releasedOn: '2026-12-24',
   changelog: 'https://github.com/marcus-vreis/VisionForge/blob/main/CHANGELOG.md',
   /** Zenodo DOI of this version; the concept DOI of the project is 10.5281/zenodo.23425765. */
   doi: '10.5281/zenodo.25614063',
